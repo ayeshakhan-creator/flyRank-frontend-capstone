@@ -8,3 +8,7 @@ A frontend capstone project for discovering and comparing flights. Built with va
 - CSS
 - JavaScript
 - Node.js
+
+## Features
+
+- AI-assisted frontend development capstone project.
