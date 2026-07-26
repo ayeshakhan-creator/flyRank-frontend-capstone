@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+:root {
+  /* Base Colors */
+  --background: #f8fafc;
+  --foreground: #111827;
+
+  /* Brand Colors */
+  --primary: #2563eb;
+  --secondary: #1e293b;
+  --accent: #10b981;
+
+  /* UI */
+  --border-radius: 12px;
+  --spacing: 1rem;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
