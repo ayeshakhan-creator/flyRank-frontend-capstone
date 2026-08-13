@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Frontend AI Engineering Capstone",
-  description: "Week 3 Capstone Skeleton",
+  description: "AI-powered frontend engineering capstone project",
 };
 
 export default function RootLayout({
@@ -30,7 +30,10 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <Navbar />
-        {children}
+
+        <main id="main-content" className="flex-1">
+          {children}
+        </main>
       </body>
     </html>
   );
