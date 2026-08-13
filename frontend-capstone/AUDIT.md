@@ -1,83 +1,137 @@
-# FE-10 Accessibility and Performance Audit
+# FE-10 — Accessibility and Performance Audit
 
 ## Overview
 
 This audit was performed on the deployed Frontend AI Engineering capstone application using Lighthouse Mobile and WAVE.
 
-The goal was to improve performance, accessibility, keyboard usability, and AI-specific accessibility.
+The purpose of this audit was to evaluate and improve:
+
+- Performance
+- Accessibility
+- Semantic HTML structure
+- Keyboard usability
+- Focus behavior
+- Error handling
+- AI-specific accessibility
+- Streaming status announcements
+
+The audit was performed against the deployed application, and the results were verified after the accessibility improvements.
 
 ---
 
-## 1. Baseline Lighthouse Results
+## 1. Lighthouse Baseline Results
 
-### Before Fixes
+### Before Accessibility Fixes
 
-- Performance: 96
-- Accessibility: 98
-- Best Practices: 100
-- SEO: 100
+The initial Lighthouse Mobile audit produced the following scores:
 
-Screenshot:
+| Category | Score |
+|---|---:|
+| Performance | 96 |
+| Accessibility | 98 |
+| Best Practices | 100 |
+| SEO | 100 |
 
-`2026-08-13 164058.png`
+### Baseline Screenshot
+
+![Before Lighthouse Audit](./audit/Screenshot%202026-08-13%20164058.png)
+
+The baseline already exceeded the FE-10 minimum requirements. The accessibility and semantic structure were reviewed further to identify issues that may not be fully represented by the Lighthouse score.
 
 ---
 
 ## 2. WAVE Accessibility Audit
 
-The WAVE audit was performed on the deployed application.
+The deployed application was also tested using WAVE.
 
-Initial WAVE findings included:
+### Initial WAVE Results
 
-- 1 error: Language missing or invalid
-- 1 alert: No page regions
-- 1 structural heading item
-- 0 contrast errors
-- 0 ARIA errors
+| WAVE Category | Result |
+|---|---:|
+| Errors | 1 |
+| Contrast Errors | 0 |
+| Alerts | 1 |
+| Features | 0 |
+| Structural Elements | 1 |
+| ARIA | 0 |
+| AIM Score | 8.8 / 10 |
 
-The application already had good color contrast and ARIA usage. The language and landmark issues were addressed in the application layout.
+### Findings
+
+WAVE initially reported:
+
+1. **Language missing or invalid**
+2. **No page regions**
+3. One structural heading item
+4. No contrast errors
+5. No ARIA errors
+
+The application already had good color contrast and ARIA usage. The remaining document structure and landmark concerns were reviewed and addressed in the source code.
 
 ---
 
 ## 3. Accessibility Improvements
 
-The following improvements were implemented:
+The following accessibility improvements were implemented and verified:
 
 - Added a valid `lang="en"` attribute to the root HTML element.
 - Added semantic page landmarks.
-- Used semantic `<main>` and `<header>` elements.
-- Added accessible labels to interactive buttons.
-- Added accessible labels to the website analysis input.
-- Added keyboard-reachable controls.
-- Added a keyboard-accessible Stop button for streamed AI responses.
-- Added `aria-live="polite"` to AI thinking, streaming, and tool-status messages.
-- Added `role="alert"` for important errors.
+- Used a semantic `<main>` element for the primary application content.
+- Used a semantic `<header>` element for the chat interface.
 - Added accessible names to icon-only buttons.
-- Preserved visible focus and keyboard interaction for primary controls.
+- Added accessible labels to interactive controls.
+- Added an accessible label to the website analysis input.
+- Added keyboard-reachable controls throughout the primary chat flow.
+- Added a keyboard-accessible Stop button during AI response streaming.
+- Added `aria-live="polite"` to dynamic AI status messages.
+- Added `role="alert"` to important error messages.
+- Marked decorative icons with `aria-hidden="true"`.
+- Preserved visible interactive controls and keyboard interaction.
+- Automatically moved focus to the chat input when the chat window opens.
 
 ---
 
 ## 4. AI-Specific Accessibility
 
-The AI chat interface includes accessibility support for dynamic content.
+Because the application contains an AI-powered chat interface, dynamic content accessibility was specifically reviewed.
 
 ### Streaming Output
 
-AI status updates use `aria-live="polite"` so users of assistive technologies can be informed when the AI is thinking or generating a response.
+AI status messages use `aria-live="polite"` so assistive technologies can be informed when the application is processing or generating a response.
+
+The following states provide live status information:
+
+- Thinking...
+- Generating response...
+- Preparing analysis...
+- Website analysis started
+
+This helps users understand that the application is actively processing their request.
 
 ### Stop Control
 
-During streaming, a keyboard-reachable **Stop** button is displayed so users can interrupt the AI response without relying on a mouse.
+During AI response streaming, the normal Send button is replaced by a keyboard-reachable **Stop** button.
+
+The control provides:
+
+- A visible Stop label
+- Keyboard accessibility
+- An accessible name using `aria-label="Stop AI response"`
+- Direct access to the AI SDK `stop` action
+
+This allows keyboard users to interrupt a response without requiring mouse interaction.
 
 ### Error States
 
-Errors use `role="alert"` so important failures are announced to assistive technologies.
+Important application and analysis errors use `role="alert"` so assistive technologies can announce the failure.
+
+Retry controls are also provided so users can recover from failed requests.
 
 ---
 
 ## 5. Keyboard Accessibility
 
-The primary chat flow was reviewed for keyboard usability.
+The primary chat flow was reviewed using keyboard navigation.
 
 The following controls are keyboard reachable:
 
@@ -86,43 +140,63 @@ The following controls are keyboard reachable:
 - Website analysis input
 - Send message
 - Stop AI response
-- Retry actions
+- Retry failed response
+- Retry analysis
 - Example prompt
 
-The input automatically receives focus when the chat is opened.
+### Focus Behavior
+
+When the chat interface opens, the website analysis input receives focus automatically.
+
+This allows keyboard users to immediately begin entering a website URL without manually searching for the input field.
+
+The primary interaction flow can therefore be completed without relying on a mouse.
 
 ---
 
-## 6. Final Lighthouse Results
+## 6. Semantic Structure
 
-### After Fixes
+The application structure was reviewed to provide meaningful page regions.
 
-The final Lighthouse audit was run against the deployed application after accessibility improvements.
+The layout uses:
 
-- Performance: 96
-- Accessibility: 98
-- Best Practices: 100
-- SEO: 100
+- Root HTML document with `lang="en"`
+- Semantic `<header>` for the chat header
+- Semantic `<main>` for the primary chat content
+- Heading elements for content hierarchy
+- Proper buttons for interactive actions
+- Form and input semantics for message submission
 
-Screenshot:
-
-`2026-08-13 190711.png`
-
----
-
-## 7. Result
-
-The application meets the FE-10 Lighthouse requirements:
-
-- Performance: 90+
-- Accessibility: 90+
-- Best Practices: 90+
-- SEO: 90+
-
-The audit also addressed the WAVE accessibility findings and added AI-specific accessibility support for streamed responses and the Stop button.
+These changes improve the document structure for screen readers and other assistive technologies.
 
 ---
 
-## Conclusion
+## 7. Lighthouse Final Results
 
-The FE-10 accessibility and performance polish pass has been completed. The application was tested using Lighthouse Mobile and WAVE, accessibility issues were addressed in the source code, and the final Lighthouse results were verified after the changes.
+### After Accessibility Fixes
+
+After implementing and reviewing the accessibility improvements, the application was rebuilt and the deployed version was audited again using the Lighthouse Mobile preset.
+
+The final scores were:
+
+| Category | Score |
+|---|---:|
+| Performance | 96 |
+| Accessibility | 98 |
+| Best Practices | 100 |
+| SEO | 100 |
+
+### Final Screenshot
+
+![After Lighthouse Audit](./audit/Screenshot%202026-08-13%20190711.png)
+
+The final Lighthouse results remained above the FE-10 target after the accessibility changes.
+
+---
+
+## 8. Build Verification
+
+The production build was verified using:
+
+```bash
+npm run build
