@@ -51,3 +51,24 @@ Organize files by responsibility:
 - Keep CSS modular; avoid overly specific selectors
 - Separate concerns: HTML for structure, CSS for presentation, JavaScript for behavior
 - Do not commit secrets or environment files (`.env`)
+
+
+
+
+
+
+## Project Rules Learned (Week 2)
+
+### Form Development
+- Use a consistent validation approach for all forms.
+- Display inline validation errors for required fields.
+- Use semantic HTML and properly associated labels for accessibility.
+
+### Code Quality
+- Run lint, build, and tests before considering any feature complete.
+- Keep components and functions small, reusable, and easy to maintain.
+
+### AI Workflow
+- Start with a clear implementation plan before generating code.
+- Verify AI-generated code instead of accepting it without review.
+- Fix all test failures and lint issues before committing changes.
